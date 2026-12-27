@@ -12,9 +12,7 @@
 ```sh
 deno task fmt
 deno task build
-deno task lint
-deno task check
-deno task test
+deno task ci
 ```
 
 Use temporary project and bot folders for install tests. Orca manages its [bot-home instructions](docs/harness/orca-bot-layout.md#files-orca-owns-and-rewrites). Leave global skills, real bots, schedules, and paid sessions alone. Get separate authorization to read chats, send messages, start workers, or enable schedules.

@@ -13,7 +13,7 @@
 import { parseArgs } from "node:util";
 import { Buffer } from "node:buffer";
 import { chromium } from "playwright-core";
-import { join, ROOT } from "./package.ts";
+import { exists, join, ROOT } from "./package.ts";
 import { panelState } from "../orca/main.ts";
 
 export const WIDTHS = [260, 300, 340, 380, 440, 520, 640, 800];
@@ -141,7 +141,14 @@ if (import.meta.main) {
     `document.documentElement.setAttribute("style",${
       JSON.stringify(vars)
     })</script>`;
-  const browser = await chromium.launch({ channel: "chrome", headless: true });
+  // CI has Google Chrome. Elsewhere the distribution's Chromium renders the same page.
+  const chromiumPath = ["/usr/bin/chromium", "/usr/bin/chromium-browser"]
+    .find(exists);
+  const browser = await chromium.launch({ channel: "chrome", headless: true })
+    .catch((e) => {
+      if (!chromiumPath) throw e;
+      return chromium.launch({ executablePath: chromiumPath, headless: true });
+    });
   const failures: string[] = [];
   try {
     const open = async (width: number, tab: string, failFirst = false) => {

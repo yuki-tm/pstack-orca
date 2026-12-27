@@ -4,8 +4,7 @@ Rules for changing the repository are in [AGENTS.md](../AGENTS.md). This page sa
 
 ```sh
 deno task build  # regenerate
-deno task check  # type-check and verify generated files and tables
-deno task test
+deno task ci     # every check CI runs, at the same time
 ```
 
 To regenerate the README illustration, run the command at the top of [hero.ts](assets/hero.ts). It uses a pinned [Inter font under SIL OFL 1.1](https://github.com/google/fonts/blob/e1d6480102fed30739fead0faee463101f892c8f/ofl/inter/OFL.txt) and writes the lettering as SVG paths.
@@ -168,7 +167,7 @@ It then creates a lightweight tag on that commit and pushes it with `git push or
 Pushing the tag starts [release.yml](../.github/workflows/release.yml). Its first job checks again before the GitHub release and `CHANGELOG.md` are written. These checks run after the tag exists, so they cannot withdraw it: Orca users can already install that tag. When one fails, fix forward with a new patch version.
 
 - `deno task release verify` checks that the tag equals the version in `.claude-plugin/plugin.json` and `orca-plugin.json` at the tag, that the tagged commit is on `main`, and that the tag is higher than every earlier `v*` tag.
-- The format, lint, type, test and plugin size checks from CI, and `deno task check-shares`, which compares each published bot share with the repository.
+- `deno task ci --shares`: every check from CI, and `deno task check-shares`, which compares each published bot share with the repository.
 - `orca plugin validate .`, run with the CLI from the newest Orca Linux package. It reads the manifest and files and never runs plugin code.
 
 The second job publishes:
@@ -211,7 +210,7 @@ To try a change, run `orca plugin validate .` from a clean checkout, because an 
 
 ## What the checks cover
 
-On every pull request and push to `main`, CI runs `deno task fmt --check`, `deno task lint`, `deno task check`, `deno task test`, `deno task check-panel` and `deno task plugin-size` on Deno 2.9. The `check` task type-checks the scripts and tests, then compares generated files with the build output.
+On every pull request and push to `main`, CI runs `deno task ci` on Deno 2.9. The checks are listed once, in `CHECKS` in [scripts/ci.ts](../scripts/ci.ts). The `check` task type-checks the scripts and tests, then compares generated files with the build output.
 
 The tests drive the commands against temporary folders: installing for all four agents, refusing to replace an existing skill, model validation, bot installs that keep Orca's files and memory, automation plans that stay disabled and are not created twice, and the sync against local Git repositories. They also check relative link targets in hand-written documents, which skills carry `disable-model-invocation`, which words a bot's files may use, and what the top level may contain. The link check does not fetch external URLs or validate heading anchors.
 

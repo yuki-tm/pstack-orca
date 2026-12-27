@@ -2,6 +2,30 @@
 
 The release workflow writes one section per `vX.Y.Z` tag, newest first, from the commits since the previous tag.
 
+## [0.1.701](https://github.com/yuki-tm/pstack-orca/releases/tag/v0.1.701) - 2026-12-27
+
+### What changed
+
+#### Skills
+
+- Updated: `poteto-mode`, `reflect`
+
+#### Bots
+
+- No changes.
+
+#### Orca plugin
+
+- No changes to `orca/` or `orca-plugin.json`.
+
+### Commits
+
+#### Fixes
+
+- fix(reflect): link copied skills and release notes to this fork (fd1e448)
+- fix(reflect): replace install links and read a copy's own files (a9b72bb)
+- fix(reflect): keep approved skill edits in the project and make pstack read them (ce41ad6)
+
 ## [0.1.7](https://github.com/posaune0423/pstack-orca/releases/tag/v0.1.7) - 2026-12-24
 
 ### What changed

@@ -31,6 +31,23 @@ export function save(path: string, data: string | Uint8Array) {
   Deno.mkdirSync(dirname(path), { recursive: true });
   Deno.writeFileSync(path, typeof data === "string" ? encode(data) : data);
 }
+// Puts a finished folder in place of `target`. The old folder is deleted only once the new one is in place, and
+// comes back if that fails. Use this instead of deleting `target` first.
+export function replaceFolder(
+  stage: string,
+  target: string,
+  rename = Deno.renameSync,
+) {
+  const old = info(target) ? stage + ".old" : null;
+  if (old) rename(target, old);
+  try {
+    rename(stage, target);
+  } catch (e) {
+    if (old) rename(old, target);
+    throw e;
+  }
+  if (old) Deno.removeSync(old, { recursive: true });
+}
 // Compare path components, including shorter names before longer siblings.
 // On POSIX a NUL cannot occur in a filename and sorts before every filename byte.
 export function pathOrder(a: string, b: string) {

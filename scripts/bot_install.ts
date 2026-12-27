@@ -16,6 +16,7 @@ import {
   pathOrder,
   readJson,
   relative,
+  replaceFolder,
   resolve,
   ROOT,
   save,
@@ -382,8 +383,7 @@ export function installBot(
             Deno.statSync(join(folders[name], p)).mode! & 0o777,
           );
         }
-        if (exists(target)) Deno.removeSync(target, { recursive: true });
-        Deno.renameSync(stage, target);
+        replaceFolder(stage, target);
       } finally {
         if (exists(stage)) Deno.removeSync(stage, { recursive: true });
       }

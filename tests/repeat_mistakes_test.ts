@@ -1,7 +1,7 @@
 // Each test stops a mistake that was made more than once in this repository. The rule table in AGENTS.md names them.
-import { assert, command } from "./helpers.ts";
+import { assert, command, temp } from "./helpers.ts";
 import { HAND_WRITTEN } from "../scripts/build.ts";
-import { join, ROOT } from "../scripts/package.ts";
+import { join, replaceFolder, ROOT, save } from "../scripts/package.ts";
 
 const generated = /^(skills|agents|bots|docs\/guide)\//;
 const tracked = command("git", ["ls-files"]).out.trimEnd().split("\n").filter(
@@ -43,6 +43,43 @@ Deno.test("repository names come from scripts/repository.ts", () =>
     /(posaune0423|yuki-tm)(\/|\.|%2F)pstack-orca/g,
     "Import OFFICIAL or FORK from scripts/repository.ts. In scripts/host-terms.json write {{OFFICIAL}} or {{FORK}}.",
   ));
+
+Deno.test("scripts replace folders with replaceFolder", () =>
+  noMoreThan(
+    {
+      "scripts/package.ts": 1, // replaceFolder itself; the rest delete their own temporary folders
+      "scripts/bot_install.ts": 1,
+      "scripts/check_panel.ts": 1,
+      "scripts/check_shares.ts": 1,
+      "scripts/sync_grok_bots.ts": 1,
+      "scripts/sync_upstream.ts": 1,
+    },
+    tracked.filter((p) => /^scripts\/.*\.ts$/.test(p)),
+    /\b(remove|rm)(Sync)?\([^;]*?recursive: true/g,
+    "Use replaceFolder(stage, target) from scripts/package.ts, which keeps the old folder until the new one is in place.",
+  ));
+
+Deno.test("replaceFolder keeps the old folder when the new one cannot be moved in", () =>
+  temp((d) => {
+    const stage = join(d, "stage"), target = join(d, "target");
+    save(join(stage, "SKILL.md"), "new");
+    save(join(target, "SKILL.md"), "old");
+    const read = () => Deno.readTextFileSync(join(target, "SKILL.md"));
+    assert.throws(
+      () =>
+        replaceFolder(stage, target, (from, to) => {
+          if (from === stage) throw Error("disk full");
+          Deno.renameSync(from, to);
+        }),
+      /disk full/,
+    );
+    assert.equal(read(), "old");
+    replaceFolder(stage, target);
+    assert.equal(read(), "new");
+    assert.deepEqual(Array.from(Deno.readDirSync(d), (e) => e.name), [
+      "target",
+    ]);
+  }));
 
 Deno.test("workflows and instructions run checks through deno task ci", () =>
   noMoreThan(

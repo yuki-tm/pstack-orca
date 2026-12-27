@@ -15,9 +15,17 @@ Write the pstack model configuration in `.pstack/models.json` for the project or
 
 In Orca, run `orca agent installed --json`, then `orca agent models --agent <returned-id> --json` for each agent. The model IDs are under `result.models[].id`. Offer an agent default only if the detection results satisfy the [Orca worker dispatch rules](../../docs/harness/runtime.md#orca-worker-dispatch). Outside Orca, use the `model` and `effort` values the host's subagent tool accepts. If you cannot detect any, ask the user which models they have. Never write a model you have not confirmed is available. The aliases `inherit-parent` and `auto` are always valid.
 
-### 2. Load current state
+### 2. Choose the file and load current state
 
-Read `.pstack/models.json`, then `~/.config/pstack-orca/models.json`. Treat the `budget` and the role values in the first one that exists as the current choices. With neither file, every role starts at its default in [`model-defaults.json`](model-defaults.json), which the build writes from upstream's defaults in Claude Code's model names. Drop a role that step 5 does not list.
+Choose one file to read and write in this run. The steps below call it `<models-file>`.
+
+- **The user named a level.** Use `~/.config/pstack-orca/models.json` for global or `.pstack/models.json` for this project. If they chose global and the project has its own file, tell them this project keeps using its own file.
+- **No level named.** Use the file already in use: `.pstack/models.json` if it exists, else `~/.config/pstack-orca/models.json` if it exists.
+- **No level named and neither file exists.** Ask which one to create before going on: "Global applies to every project, while a project file applies only to this project and replaces the global one completely."
+
+If the choice is a new project file and the user-wide file exists, tell the user that the project file replaces the user-wide one completely in this project. Say that you will carry their current roles and budget over, unless they want to start from the defaults.
+
+Treat the `budget` and the role values in `<models-file>` as the current choices, or those in the user-wide file when carrying them over. Otherwise every role starts at its default in [`model-defaults.json`](model-defaults.json), which the build writes from upstream's defaults in Claude Code's model names. Drop a role that step 5 does not list.
 
 ### 3. Budget, map, and confirm
 
@@ -37,15 +45,23 @@ Every real model written must be in the detected set, with an effort that model 
 
 ### 5. Write the configuration
 
-Set `PSTACK_ROOT` to the absolute path to the package directory containing `skills/` and `scripts/`. Run these commands from the project root. Initialize project defaults with the chosen budget. This example uses `large`.
+Set `PSTACK_ROOT` to the absolute path to the package directory containing `skills/` and `scripts/`. Run these commands from the project root. Pass `--output '<models-file>'` every time, because the script writes to `.pstack/models.json` without it.
+
+To carry the user-wide roles over to a new project file, copy the file first:
 
 ```sh
-deno run -A "$PSTACK_ROOT/scripts/pstack.ts" setup --budget large
+mkdir -p .pstack && cp ~/.config/pstack-orca/models.json .pstack/models.json
+```
+
+Set the chosen budget. This example uses `large`.
+
+```sh
+deno run -A "$PSTACK_ROOT/scripts/pstack.ts" setup --budget large --output '<models-file>'
 ```
 
 Changing the budget moves every role that is still at its default. A role set with `--role` is recorded under `chosen` in the file and is never moved by a budget.
 
-One agent-only entry in a supported role in `~/.config/pstack-orca/models.json` lets any project's configuration route any role to that agent, subject to the [Orca worker dispatch rules](../../docs/harness/runtime.md#orca-worker-dispatch). For an eligible agent from step 1, save the user-wide entry first. If the project has its own file, save the same role and agent there as well. This example sets `bug-fix` to Devin.
+One agent-only entry in a supported role in `~/.config/pstack-orca/models.json` lets any project's configuration route any role to that agent, subject to the [Orca worker dispatch rules](../../docs/harness/runtime.md#orca-worker-dispatch). For an eligible agent from step 1, save the user-wide entry first, whichever file you chose. If `<models-file>` is the project file, save the same role and agent there as well. This example sets `bug-fix` to Devin.
 
 ```sh
 deno run -A "$PSTACK_ROOT/scripts/pstack.ts" setup --role bug-fix --agent devin --agent-default --output ~/.config/pstack-orca/models.json
@@ -55,15 +71,15 @@ deno run -A "$PSTACK_ROOT/scripts/pstack.ts" setup --role bug-fix --agent devin 
 For roles with an explicit model or the parent model, use these templates:
 
 ```sh
-deno run -A "$PSTACK_ROOT/scripts/pstack.ts" setup --role '<role>' --agent <agent-id> --model <detected-id> --effort <effort> --catalog <catalog.json>
-deno run -A "$PSTACK_ROOT/scripts/pstack.ts" setup --role '<role>' --inherit
+deno run -A "$PSTACK_ROOT/scripts/pstack.ts" setup --role '<role>' --agent <agent-id> --model <detected-id> --effort <effort> --catalog <catalog.json> --output '<models-file>'
+deno run -A "$PSTACK_ROOT/scripts/pstack.ts" setup --role '<role>' --inherit --output '<models-file>'
 ```
 
-`--catalog` is a JSON file that maps each agent ID to the models detected in step 1, as strings or as `{"id": "...", "efforts": ["..."]}` objects. The script refuses a model or an effort that is not in it. Add `--append` to add another entry to a panel role. Add `--output ~/.config/pstack-orca/models.json` for the user-wide file. The roles are `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, `judgment and prose`, `arena runners`, `arena cross-judge pool`, `swarm workers` and `interrogate reviewers`.
+`--catalog` is a JSON file that maps each agent ID to the models detected in step 1, as strings or as `{"id": "...", "efforts": ["..."]}` objects. The script refuses a model or an effort that is not in it. Add `--append` to add another entry to a panel role. The roles are `feature, refactoring`, `bug-fix`, `perf-issue`, `hillclimb`, `judgment and prose`, `arena runners`, `arena cross-judge pool`, `swarm workers` and `interrogate reviewers`.
 
 ### 6. Confirm
 
-Tell the user where the configuration was written and the effective value of each role. Every pstack skill reads it when it starts, so it applies from the next skill run. Re-running this skill updates it.
+Tell the user the full path of each file written, whether it is global or for this project only, and the effective value of each role. Every pstack skill reads it when it starts, so it applies from the next skill run. Re-running this skill updates it.
 
 ### 7. Offer a verification skill (optional)
 

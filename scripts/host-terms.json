@@ -155,6 +155,11 @@
       "replace": "No pstack model configuration means"
     },
     {
+      "path": "docs/guide/01-setup.md",
+      "find": "It writes `~/.cursor/rules/pstack-models.mdc`, a small rule every pstack skill reads.",
+      "replace": "It updates the model configuration you already use: the project's `.pstack/models.json` if there is one, otherwise `~/.config/pstack-orca/models.json`, which covers all projects. If you have neither, it asks which one to create. Every pstack skill reads this file."
+    },
+    {
       "find": "`~/.cursor/rules/pstack-models.mdc`",
       "replace": "the pstack model configuration (`.pstack/models.json`)"
     },

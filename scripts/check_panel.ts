@@ -126,7 +126,7 @@ if (import.meta.main) {
     update: {
       current: real.status.version,
       latest: "9.9.9",
-      url: "https://github.com/posaune0423/pstack-orca/releases/tag/v9.9.9",
+      url: `${real.repository}/releases/tag/v9.9.9`,
       available: true,
       checkedAt: 0,
     },

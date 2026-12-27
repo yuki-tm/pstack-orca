@@ -27,6 +27,23 @@ function noMoreThan(
   assert.equal(added.join("\n"), "", instead);
 }
 
+Deno.test("repository names come from scripts/repository.ts", () =>
+  noMoreThan(
+    {
+      "scripts/repository.ts": 2,
+      ".claude-plugin/plugin.json": 2,
+      "orca-plugin.json": 2, // written by the build
+      "README.md": 7,
+      "docs/README.ja.md": 7,
+      "docs/CONTRIBUTING.md": 1,
+      "docs/harness/runtime.md": 1,
+      "docs/setup.md": 1,
+    },
+    tracked.filter((p) => /\.(ts|js|json|md|yml)$/.test(p)),
+    /(posaune0423|yuki-tm)(\/|\.|%2F)pstack-orca/g,
+    "Import OFFICIAL or FORK from scripts/repository.ts. In scripts/host-terms.json write {{OFFICIAL}} or {{FORK}}.",
+  ));
+
 Deno.test("workflows and instructions run checks through deno task ci", () =>
   noMoreThan(
     {},

@@ -23,8 +23,9 @@ import {
   skillFolder,
   template,
 } from "./package.ts";
+import { github, OFFICIAL } from "./repository.ts";
 
-const repository = "https://github.com/posaune0423/pstack-orca";
+const repository = github(OFFICIAL);
 
 function checkoutCommit() {
   const result = new Deno.Command("git", {

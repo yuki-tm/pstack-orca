@@ -29,6 +29,7 @@ import {
 import { outputs as publishedBots } from "./published_bots.ts";
 import * as bots from "./bot_templates.ts";
 import { documents } from "./readme_tables.ts";
+import { FORK, github, OFFICIAL } from "./repository.ts";
 const copied = ["skills", "agents", "docs/guide"],
   generated = [...copied, "bots"];
 export const HAND_WRITTEN: Record<string, string | null> = {
@@ -49,7 +50,11 @@ interface Terms {
   terms: { path?: string; find: string; replace: string; regex?: boolean }[];
   dropBlocks: { path: string; startsWith: string }[];
 }
-const terms = () => readJson<Terms>(join(ROOT, "scripts/host-terms.json"));
+const terms = (): Terms =>
+  JSON.parse(
+    Deno.readTextFileSync(join(ROOT, "scripts/host-terms.json"))
+      .replaceAll("{{OFFICIAL}}", OFFICIAL).replaceAll("{{FORK}}", FORK),
+  );
 export function dropBlock(text: string, prefix: string) {
   const lines = text.split("\n");
   let fence = false;
@@ -312,8 +317,8 @@ function orcaManifest(version: string) {
     description:
       "Install pstack skills for Claude Code, Codex, Gemini CLI, and Antigravity, plus Claude Code subagents. Add bots to Orca.",
     author: { name: "posaune0423", url: "https://github.com/posaune0423" },
-    repository: "https://github.com/posaune0423/pstack-orca",
-    homepage: "https://github.com/posaune0423/pstack-orca",
+    repository: github(OFFICIAL),
+    homepage: github(OFFICIAL),
     license: "MIT",
     icon: "docs/assets/plugin-icon.png",
     cover: {

@@ -16,6 +16,7 @@ import {
 } from "./package.ts";
 import { downloadShare, transportPath } from "./share_download.ts";
 import { pluginConnector } from "./published_bots.ts";
+import { github, OFFICIAL } from "./repository.ts";
 
 const botPath = "dev.orca.bot-sharing/bot.json";
 type Schedule = { name: string; prompt: string; rrule: string };
@@ -72,9 +73,13 @@ function expectedShare(id: string, home: string): ShareExpectation {
   };
 }
 
+const PINNED = new RegExp(
+  `(${github(OFFICIAL)}/(?:blob|tree)/)[0-9a-f]{40}(?=/|[\\s)\`#>]|$)`,
+  "g",
+);
 function unpin(text: string) {
   return text.replace(
-    /(https:\/\/github\.com\/posaune0423\/pstack-orca\/(?:blob|tree)\/)[0-9a-f]{40}(?=\/|[\s)`#>]|$)/g,
+    PINNED,
     (_, prefix) => prefix + "0".repeat(40),
   );
 }
@@ -89,8 +94,7 @@ function urls(text: string) {
 function repoUrl(url: string) {
   const u = URL.parse(url);
   return u?.origin === "https://github.com" && !u.username && !u.password &&
-    (u.pathname === "/posaune0423/pstack-orca" ||
-      u.pathname.startsWith("/posaune0423/pstack-orca/"));
+    (u.pathname === "/" + OFFICIAL || u.pathname.startsWith(`/${OFFICIAL}/`));
 }
 
 function skill(text: string) {

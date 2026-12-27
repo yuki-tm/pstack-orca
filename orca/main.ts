@@ -21,6 +21,7 @@ import {
 import {
   CHECK_EVERY_MS,
   checkForUpdate,
+  PLUGIN_KEY,
   type Update,
   updateNotice,
 } from "./updates.ts";
@@ -60,6 +61,7 @@ export const panelState = (home?: string) => ({
   logo: LOGO,
   start: START,
   repository: REPOSITORY,
+  pluginKey: PLUGIN_KEY,
   sources: sources(),
   update,
 });

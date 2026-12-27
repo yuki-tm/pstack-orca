@@ -248,7 +248,7 @@
     {
       "path": "skills/reflect/SKILL.md",
       "find": "Before approval, show its destination, `.cursor/skills/<skill>/` or `~/.cursor/skills/<skill>/`. After approval, copy the skill folder there and edit the copy.",
-      "replace": "Before approval, show its destination, the project's `.claude/skills/<skill>/`. Use `~/.claude/skills/<skill>/` only when the user asks for it. After approval, copy the skill folder there unless a copy exists, and edit the copy. If the destination is a symlink, replace the link with a copy first. Keep the copy's runtime adapter line, and point links that leave the folder at `https://github.com/posaune0423/pstack-orca/blob/v<version>/<path>` for the installed version.",
+      "replace": "Before approval, show its destination, the project's `.claude/skills/<skill>/`. Use `~/.claude/skills/<skill>/` only when the user asks for it. After approval, copy the skill folder there unless a copy exists, and edit the copy. If the destination is a symlink, replace the link with a copy first. Keep the copy's runtime adapter line, and point links that leave the folder at `https://github.com/yuki-tm/pstack-orca/blob/v<version>/<path>` for the installed version.",
       "note": "Upstream names both folders without a default. The runtime adapter makes agents read the copy."
     },
     {

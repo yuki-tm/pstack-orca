@@ -137,7 +137,7 @@ Deno.test("release notes cover each part, group commits and handle the first tag
     );
     assert.match(
       firstNotes,
-      /orca plugin install posaune0423\/pstack-orca@v0\.1\.0/,
+      /orca plugin install yuki-tm\/pstack-orca@v0\.1\.0/,
     );
 
     const r = release(d, "v0.2.0");
@@ -191,7 +191,7 @@ Deno.test("changelog inserts sections newest first and is idempotent", () =>
     assert.ok(text.indexOf("## [0.2.0]") < text.indexOf("## [0.1.0]"));
     assert.match(
       text,
-      /\(https:\/\/github\.com\/posaune0423\/pstack-orca\/releases\/tag\/v0\.2\.0\) - 2026-01-02\n\n### What changed\n\n#### Skills/,
+      /\(https:\/\/github\.com\/yuki-tm\/pstack-orca\/releases\/tag\/v0\.2\.0\) - 2026-01-02\n\n### What changed\n\n#### Skills/,
     );
     assert.doesNotMatch(text, /Install/);
     assert.equal(changelog("v0.2.0", d), false);

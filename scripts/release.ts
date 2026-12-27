@@ -1,6 +1,6 @@
 import { decode, fail, join, ROOT, UsageError } from "./package.ts";
 
-export const REPOSITORY = "posaune0423/pstack-orca";
+export const REPOSITORY = "yuki-tm/pstack-orca";
 const URL = "https://github.com/" + REPOSITORY;
 const TAG = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const MAIN = "origin/main";

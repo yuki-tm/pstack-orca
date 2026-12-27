@@ -424,6 +424,13 @@ Deno.test("model configuration validates provider catalog, persists choices thro
     }
     assert.throws(() => modelDefaults(d), /bug-fix.*new-model/);
   }));
+Deno.test("setup-pstack names the output file in every setup command", () => {
+  const commands = Deno.readTextFileSync(
+    join(ROOT, "skills/setup-pstack/SKILL.md"),
+  ).split("\n").filter((line) => /^deno run .*pstack\.ts" setup /.test(line));
+  assert(commands.length > 0);
+  for (const line of commands) assert.match(line, / --output \S/);
+});
 Deno.test("model setup accepts only plain IDs for an agent default", () =>
   temp((d) => {
     const out = join(d, "config");

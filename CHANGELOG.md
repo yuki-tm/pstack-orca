@@ -1,6 +1,6 @@
 # Changelog
 
-The release workflow writes one section per `vX.Y.Z` tag, newest first, from the commits since the previous tag.
+The release workflow writes one section per `vX.Y.Z` tag, newest first, from the commits since the previous tag. Versions follow [Semantic Versioning](https://semver.org/) from 0.2.0.
 
 ## [0.1.701](https://github.com/yuki-tm/pstack-orca/releases/tag/v0.1.701) - 2026-12-27
 

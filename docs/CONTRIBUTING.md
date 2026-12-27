@@ -142,6 +142,16 @@ For an event rule, `--apply` first asks Orca (`orca automations trigger-options 
 
 Skills, bot templates and the Orca plugin share one version, `version` in `.claude-plugin/plugin.json`. A `vX.Y.Z` tag on `main` releases all three.
 
+Versions follow [Semantic Versioning](https://semver.org/). Pick the next one from the most significant change since the last tag:
+
+| Change | Before 1.0.0 | From 1.0.0 |
+| --- | --- | --- |
+| Breaking: a skill, command, setting or file location is removed, renamed or changed so that existing use stops working | Minor, `0.2.0` → `0.3.0` | Major, `1.2.0` → `2.0.0` |
+| New skill, option or behavior that keeps existing use working | Minor, `0.2.0` → `0.3.0` | Minor, `1.2.0` → `1.3.0` |
+| Fix or wording change with no new behavior | Patch, `0.2.0` → `0.2.1` | Patch, `1.2.0` → `1.2.1` |
+
+This fork has its own version line. After merging a release from `posaune0423/pstack-orca`, keep this fork's version and changelog sections, then bump by the same table. Never reuse or move a published tag.
+
 ```sh
 deno task release bump 0.2.0      # set the version and rebuild the derived manifests
 # commit as "chore(release): v0.2.0" and land it on main, then wait for CI on that commit

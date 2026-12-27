@@ -2,6 +2,28 @@
 
 The release workflow writes one section per `vX.Y.Z` tag, newest first, from the commits since the previous tag. Versions follow [Semantic Versioning](https://semver.org/) from 0.2.0.
 
+## [0.2.0](https://github.com/yuki-tm/pstack-orca/releases/tag/v0.2.0) - 2026-12-27
+
+### What changed
+
+#### Skills
+
+- No changes.
+
+#### Bots
+
+- No changes.
+
+#### Orca plugin
+
+- No changes to `orca/` or `orca-plugin.json`.
+
+### Commits
+
+#### Documentation
+
+- docs(release): adopt semantic versioning (31b9b3d)
+
 ## [0.1.701](https://github.com/yuki-tm/pstack-orca/releases/tag/v0.1.701) - 2026-12-27
 
 ### What changed

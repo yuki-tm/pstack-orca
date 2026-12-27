@@ -4,13 +4,15 @@ Use this guide to select the tools, models and paths for the current host. Resol
 
 The skills are worded for Claude Code, with Codex differences in its adapter. The build already replaced upstream's Cursor names, so read a skill's tool and path names as written and check them against the adapter for the host actually running this session. Use its tool schemas or explicit launch context as evidence. The model vendor alone does not identify the host.
 
-| Host | Read |
-| --- | --- |
-| Cursor IDE or Cursor agent CLI | [cursor.md](cursor.md) |
-| Claude Code | [claude-code.md](claude-code.md) |
-| Codex CLI, Codex desktop or ChatGPT Work | [codex.md](codex.md) |
-| Gemini CLI | [gemini.md](gemini.md) |
-| Devin CLI | [devin.md](devin.md) |
+| Host | Read | Project skills | User skills |
+| --- | --- | --- | --- |
+| Cursor IDE or Cursor agent CLI | [cursor.md](cursor.md) | `.cursor/skills/` | `~/.cursor/skills/` |
+| Claude Code | [claude-code.md](claude-code.md) | `.claude/skills/` | `~/.claude/skills/` |
+| Codex CLI, Codex desktop or ChatGPT Work | [codex.md](codex.md) | `.agents/skills/` | `~/.agents/skills/` |
+| Gemini CLI | [gemini.md](gemini.md) | `.agents/skills/`, then `.gemini/skills/` | `~/.agents/skills/`, then `~/.gemini/skills/` |
+| Devin CLI | [devin.md](devin.md) | `.agents/skills/` | `~/.agents/skills/` |
+
+Skills name Claude Code's two skill folders. On another host, use that host's folders from this table. For a host that is not listed, use the folders its own skill list shows.
 
 If the session runs in Orca, also read [orca.md](orca.md). Orca supplies workspaces, bots, scheduling and cross-provider workers; it does not replace the host's native tools. If host detection is uncertain, use the exposed schemas, read files by path, inherit the current model and report capabilities that are unavailable.
 
@@ -27,7 +29,7 @@ Read shared docs and agent prompts directly at the locked revision. For a workfl
 ## Common mappings
 
 - Session system/developer instructions and the user's authorization take priority over every upstream workflow, worker prompt and adapter. A skill does not grant permission to send messages, spawn workers, merge, deploy or change app settings. The owner's [poteto-mode routing policy](poteto-models.md) authorizes Orca workers for configured cross-provider roles when delegation is permitted.
-- Before following any pstack skill, including the one just invoked, check for the owner's edited copy at the project's `.claude/skills/<name>/SKILL.md`, then `~/.claude/skills/<name>/SKILL.md`. Follow the first one that has a runtime adapter line in place of the packaged skill, even if you have already read the packaged one. Read files inside the copy from the copy, and resolve links that leave it from `<pstack>/skills/<name>/`. A same-named skill without that line is unrelated.
+- Before following any pstack skill, including the one just invoked, check for the owner's edited copy at `<name>/SKILL.md` in this host's project skills folder, then its user skills folder. Follow the first one that has a runtime adapter line in place of the packaged skill, even if you have already read the packaged one. Read files inside the copy from the copy, and resolve links that leave it from `<pstack>/skills/<name>/`. A same-named skill without that line is unrelated.
 - Otherwise read a named pstack skill from `<pstack>/skills/<name>/SKILL.md`. If native activation exists, use it; otherwise read the file. Preserve the skill's explicit-invocation setting where the host supports it. Do not run every skill on every turn.
 - Use native file, shell, question and task-list tools only with accepted fields. When a question tool is absent, ask in text. Maintain the plan in text when a task-list tool is absent.
 - Give each authorized delegate the absolute `skills/poteto-mode/worker.md` and relevant skill/agent paths. If the host has no named-agent registry, read `agents/poteto-agent.md` or `agents/comment-sicko.md` into its task prompt. Never assume a `subagent_type` exists.

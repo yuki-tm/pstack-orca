@@ -143,7 +143,7 @@
           "p",
           { class: "muted" },
           "Catalog installs update automatically 12 hours after Orca sees the release, when automatic plugin updates are on. For Git installs, run ",
-          h("code", {}, "orca plugin update posaune0423.pstack-orca"),
+          h("code", {}, `orca plugin update ${state.pluginKey}`),
           ". Installed skills update when the plugin restarts.",
         ),
         h(

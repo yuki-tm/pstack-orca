@@ -1,7 +1,7 @@
 import { decode, fail, join, ROOT, UsageError } from "./package.ts";
+import { FORK, github } from "./repository.ts";
 
-export const REPOSITORY = "yuki-tm/pstack-orca";
-const URL = "https://github.com/" + REPOSITORY;
+const URL = github(FORK);
 const TAG = /^v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
 const MAIN = "origin/main";
 const PLUGIN = ".claude-plugin/plugin.json";
@@ -251,10 +251,10 @@ export function renderNotes(
     out.push(
       h(0, "Install"),
       "",
-      "- Skills: `npx skills add " + REPOSITORY +
-        "`, or in Claude Code `/plugin marketplace add " + REPOSITORY +
+      "- Skills: `npx skills add " + FORK +
+        "`, or in Claude Code `/plugin marketplace add " + FORK +
         "` and then `/plugin install pstack-orca@pstack-orca`.",
-      "- Orca plugin: `orca plugin install " + REPOSITORY + "@" + r.tag + "`.",
+      "- Orca plugin: `orca plugin install " + FORK + "@" + r.tag + "`.",
       "- Bots: open a share link from the [bot table in the README](" + URL +
         "/blob/" + r.tag + "/README.md#bots).",
       "",
@@ -401,7 +401,7 @@ function ciProblem(gh: Exec, sha: string, [file, name]: [string, string]) {
       "run",
       "list",
       "--repo",
-      REPOSITORY,
+      FORK,
       "--commit",
       sha,
       "--workflow",

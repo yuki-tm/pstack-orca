@@ -6,10 +6,11 @@
 // refreshes the installed skills (autoUpdate in skills.ts). A plugin installed straight from Git is never updated on its own, so the worker asks
 // GitHub for the latest release and says how to update. The request carries nothing about the owner.
 import { REPOSITORY } from "./catalog.ts";
+import { OFFICIAL } from "../scripts/repository.ts";
 
-export const PLUGIN_KEY = "posaune0423.pstack-orca";
+export const PLUGIN_KEY = OFFICIAL.replace("/", ".");
 export const RELEASES_API =
-  "https://api.github.com/repos/posaune0423/pstack-orca/releases/latest";
+  `https://api.github.com/repos/${OFFICIAL}/releases/latest`;
 export const CHECK_EVERY_MS = 6 * 60 * 60 * 1000;
 
 export type Update = {

@@ -12,9 +12,19 @@
 ```sh
 deno task fmt
 deno task build
-deno task lint
-deno task check
-deno task test
+deno task ci
 ```
 
 Use temporary project and bot folders for install tests. Orca manages its [bot-home instructions](docs/harness/orca-bot-layout.md#files-orca-owns-and-rewrites). Leave global skills, real bots, schedules, and paid sessions alone. Get separate authorization to read chats, send messages, start workers, or enable schedules.
+
+## Rules for mistakes made more than once
+
+When the owner corrects you, fix the mistake and add its rule here. If the rule is already here without a check, add the check in the same change. Drop a rule once its mistake can't happen.
+
+| Rule | Enforced by |
+| --- | --- |
+| Take repository names from [scripts/repository.ts](scripts/repository.ts): `OFFICIAL` for Orca's listing and published bots, `FORK` for tags and releases. | [tests/repeat_mistakes_test.ts](tests/repeat_mistakes_test.ts) |
+| Replace a folder with `replaceFolder` in [scripts/package.ts](scripts/package.ts), so a failed update keeps the old one. | The same test file |
+| Name a host's skill folders only in the host table in [runtime.md](docs/harness/runtime.md). | The same test file |
+| Run and list checks only through `deno task ci`. | The same test file |
+| Open pull requests and push tags on `origin`, the owner's fork. Touch the official repository only when the owner names it. | Nothing in the repository. Run `gh repo set-default` once per clone so `gh pr create` picks the fork. |

@@ -25,12 +25,7 @@ jobs:
           deno-version: 'v2.9.x'
       - run: git fetch origin main
       - run: deno task release verify "$GITHUB_REF_NAME"
-      - run: deno task fmt --check
-      - run: deno task lint
-      - run: deno task check
-      - run: deno task test
-      - run: deno task check-shares
-      - run: deno task plugin-size
+      - run: deno task ci --shares
       - uses: actions/setup-node@v4
         with:
           node-version: 24

@@ -11,21 +11,14 @@ jobs:
       - uses: denoland/setup-deno@v2
         with:
           deno-version: 'v2.9.x'
-      - run: deno task fmt --check
-      - run: deno task lint
-      - run: deno task check
-      - run: deno task test
-      # The runner's Google Chrome renders the Orca panel offline.
-      - run: deno task check-panel
-      # Counts the plugin as Orca does when it installs this commit, writes the table to the job summary, and
-      # fails past Orca's limits. Pull requests also show the change against their base branch.
-      - name: Measure the Orca plugin
+      # Pull requests also show the plugin's size against their base branch in the job summary.
+      - name: Run every check
         env:
           BASE_REF: ${{ github.base_ref }}
         run: |
           if [ -n "$BASE_REF" ]; then
             git fetch --quiet --depth=1 origin "$BASE_REF"
-            deno task plugin-size --base FETCH_HEAD
+            deno task ci --base FETCH_HEAD
           else
-            deno task plugin-size
+            deno task ci
           fi

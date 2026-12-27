@@ -81,6 +81,31 @@ Deno.test("replaceFolder keeps the old folder when the new one cannot be moved i
     ]);
   }));
 
+Deno.test("the runtime adapter names skill folders only in its host table", () => {
+  const path = "docs/harness/runtime.md",
+    lines = Deno.readTextFileSync(join(ROOT, path)).split("\n"),
+    start = lines.findIndex((l) => l.startsWith("| Host |")),
+    end = lines.findIndex((l, i) => i > start && !l.startsWith("|"));
+  assert(start >= 0, path + " has no host table");
+  for (const row of lines.slice(start + 2, end)) {
+    const [, host, , project, user] = row.split("|").map((c) => c.trim());
+    assert(
+      project?.startsWith("`.") && user?.startsWith("`~/"),
+      `${path}: give ${host} its project and user skill folders in the host table`,
+    );
+  }
+  const outside = lines.flatMap((l, i) =>
+    (i < start || i >= end) && /\.\w+\/skills\b/.test(l)
+      ? [`${path}:${i + 1}`]
+      : []
+  );
+  assert.equal(
+    outside.join("\n"),
+    "",
+    'This file applies to every host. Say "this host\'s project skills folder" and put the path in the host table.',
+  );
+});
+
 Deno.test("workflows and instructions run checks through deno task ci", () =>
   noMoreThan(
     {},

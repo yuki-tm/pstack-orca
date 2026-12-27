@@ -14,7 +14,6 @@ The skills are worded for Claude Code. Where Codex differs:
 | A read-only subagent, `subagent_type: "Explore"` | Supported sandbox/agent settings, or a no-edit prompt and a diff check |
 | `isolation: "worktree"` | A Git worktree you create for the delegate, or an Orca worker |
 | The question tool | The exposed request-user-input tool; otherwise text |
-| `.claude/skills/`, `~/.claude/skills/` | `.agents/skills/`, `~/.agents/skills/` |
 | `.claude/rules/`, `CLAUDE.md` | `AGENTS.md` |
 | `~/.claude/projects/<slug>/` transcripts | The session history this Codex host exposes for the workspace. Do not guess a path. |
 | A role value such as `opus xhigh` | A Claude model name does not exist here. Inherit the current model unless the configuration names a Codex model. |

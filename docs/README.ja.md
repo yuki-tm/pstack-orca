@@ -4,7 +4,7 @@
 
 [Lauren Tan](https://github.com/poteto) の [pstack](https://github.com/cursor/plugins/tree/main/pstack) を Orca 向けに移植 · [English](../README.md)
 
-[![CI](https://github.com/posaune0423/pstack-orca/actions/workflows/validate.yml/badge.svg)](https://github.com/posaune0423/pstack-orca/actions/workflows/validate.yml)
+[![CI](https://github.com/yuki-tm/pstack-orca/actions/workflows/validate.yml/badge.svg)](https://github.com/yuki-tm/pstack-orca/actions/workflows/validate.yml)
 [![パッケージのライセンス: MIT](https://img.shields.io/badge/license-MIT-1a1b1e.svg?labelColor=141517)](../LICENSE)
 
 [スキル](#スキル) · [Bot テンプレート](#bot-テンプレート) · [オートメーション](#オートメーション)
@@ -23,7 +23,7 @@ Claude Code、Codex と `.agents/skills/` に対応する他のホストで、�
 [Skills CLI のランタイムガイド](harness/runtime.md#skills-cli-installs)も参照できます。
 
 ```sh
-npx skills@1.11.0 add posaune0423/pstack-orca --project --skill poteto-mode principle-prove-it-works --agent universal claude-code --symlink --yes
+npx skills@1.11.0 add yuki-tm/pstack-orca --project --skill poteto-mode principle-prove-it-works --agent universal claude-code --symlink --yes
 ```
 
 ### オプションのプラグイン
@@ -31,14 +31,14 @@ npx skills@1.11.0 add posaune0423/pstack-orca --project --skill poteto-mode prin
 **Claude Code マーケットプレイス**からスキルとサブエージェントを導入できます。
 
 ```text
-/plugin marketplace add posaune0423/pstack-orca
+/plugin marketplace add yuki-tm/pstack-orca
 /plugin install pstack-orca@pstack-orca
 ```
 
-**[Orca プラグイン](https://orca.dev/plugins/posaune0423/pstack-orca)** でスキルや bot を追加できます。Linux の外部ターミナルでは `orca` を `orca-ide` に置き換えます。
+**Orca プラグイン** でスキルや bot を追加できます。Linux の外部ターミナルでは `orca` を `orca-ide` に置き換えます。
 
 ```sh
-orca plugin install posaune0423.pstack-orca
+orca plugin install yuki-tm/pstack-orca
 ```
 
 権限を確認し、承認する場合は表示された `--approve` 付きのコマンドを実行します。スキルを使うにはサイドバーで **Install skills** を選びます。
@@ -114,4 +114,4 @@ Codex は `$poteto-mode`、Claude Code は `/poteto-mode`、マーケットプ�
 
 [セットアップ](setup.md) · [スキル一覧](INVENTORY.md) · [pstack ガイド](guide/README.md) · [Bot テンプレートガイド](bots.md) · [コントリビューション](CONTRIBUTING.md)
 
-[MIT ライセンス](../LICENSE) · [クレジット](NOTICE.md) · [スター履歴](https://www.star-history.com/?repos=posaune0423%2Fpstack-orca&type=date)
+[MIT ライセンス](../LICENSE) · [クレジット](NOTICE.md) · [posaune0423/pstack-orca](https://github.com/posaune0423/pstack-orca) のフォーク

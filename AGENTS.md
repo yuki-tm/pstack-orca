@@ -23,7 +23,7 @@ When the owner corrects you, fix the mistake and add its rule here. If the rule 
 
 | Rule | Enforced by |
 | --- | --- |
-| Take repository names from [scripts/repository.ts](scripts/repository.ts): `OFFICIAL` for Orca's listing and published bots, `FORK` for tags and releases. | [tests/repeat_mistakes_test.ts](tests/repeat_mistakes_test.ts) |
+| Take repository names from [scripts/repository.ts](scripts/repository.ts): `FORK` for this package's installs, releases and links, `OFFICIAL` for the published bot copies. | [tests/repeat_mistakes_test.ts](tests/repeat_mistakes_test.ts) |
 | Replace a folder with `replaceFolder` in [scripts/package.ts](scripts/package.ts), so a failed update keeps the old one. | The same test file |
 | Name a host's skill folders only in the host table in [runtime.md](docs/harness/runtime.md). | The same test file |
 | Run and list checks only through `deno task ci`. | The same test file |

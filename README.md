@@ -4,7 +4,7 @@
 
 [Lauren Tan](https://github.com/poteto)'s [pstack](https://github.com/cursor/plugins/tree/main/pstack) for Orca · [日本語](docs/README.ja.md)
 
-[![CI](https://github.com/posaune0423/pstack-orca/actions/workflows/validate.yml/badge.svg)](https://github.com/posaune0423/pstack-orca/actions/workflows/validate.yml)
+[![CI](https://github.com/yuki-tm/pstack-orca/actions/workflows/validate.yml/badge.svg)](https://github.com/yuki-tm/pstack-orca/actions/workflows/validate.yml)
 [![Package license: MIT](https://img.shields.io/badge/license-MIT-1a1b1e.svg?labelColor=141517)](LICENSE)
 
 [Skills](#skills) · [Bot templates](#bot-templates) · [Automations](#automations)
@@ -23,7 +23,7 @@ Claude Code, Codex, and other hosts that support `.agents/skills/` share the sam
 See the [Skills CLI runtime guide](docs/harness/runtime.md#skills-cli-installs).
 
 ```sh
-npx skills@1.11.0 add posaune0423/pstack-orca --project --skill poteto-mode principle-prove-it-works --agent universal claude-code --symlink --yes
+npx skills@1.11.0 add yuki-tm/pstack-orca --project --skill poteto-mode principle-prove-it-works --agent universal claude-code --symlink --yes
 ```
 
 ### Optional plugins
@@ -31,14 +31,14 @@ npx skills@1.11.0 add posaune0423/pstack-orca --project --skill poteto-mode prin
 **Claude Code marketplace** installs skills and subagents.
 
 ```text
-/plugin marketplace add posaune0423/pstack-orca
+/plugin marketplace add yuki-tm/pstack-orca
 /plugin install pstack-orca@pstack-orca
 ```
 
-**[Orca plugin](https://orca.dev/plugins/posaune0423/pstack-orca)** lets you install skills and add bots. On Linux outside Orca, use `orca-ide` in place of `orca`.
+**Orca plugin** lets you install skills and add bots. On Linux outside Orca, use `orca-ide` in place of `orca`.
 
 ```sh
-orca plugin install posaune0423.pstack-orca
+orca plugin install yuki-tm/pstack-orca
 ```
 
 Review the permissions and run the displayed `--approve` command if you agree. For skills, select **Install skills** in the sidebar panel.
@@ -114,4 +114,4 @@ Select **Add to Orca** and approve the bot in Orca. No plugin required.
 
 [Setup](docs/setup.md) · [Skill inventory](docs/INVENTORY.md) · [pstack guide](docs/guide/README.md) · [Bot template guide](docs/bots.md) · [Contributing](docs/CONTRIBUTING.md)
 
-[MIT license](LICENSE) · [Credits](docs/NOTICE.md) · [Star history](https://www.star-history.com/?repos=posaune0423%2Fpstack-orca&type=date)
+[MIT license](LICENSE) · [Credits](docs/NOTICE.md) · Fork of [posaune0423/pstack-orca](https://github.com/posaune0423/pstack-orca)

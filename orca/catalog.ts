@@ -2,7 +2,7 @@
 // part comes from, read from the locks in vendor/ that the build verifies.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { github, OFFICIAL } from "../scripts/repository.ts";
+import { FORK, github } from "../scripts/repository.ts";
 import { packagedAgents, packagedSkills, ROOT } from "./skills.ts";
 
 export type Entry = { name: string; description: string };
@@ -14,7 +14,7 @@ export type Source = {
   path: string;
 };
 
-export const REPOSITORY = github(OFFICIAL);
+export const REPOSITORY = github(FORK);
 export const LOGO = "docs/assets/plugin-icon.png";
 // The skill a newcomer should try first.
 export const START = "poteto-mode";

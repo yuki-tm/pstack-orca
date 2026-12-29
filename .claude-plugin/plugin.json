@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "description": "Engineering workflows for coding agents and bot templates for Orca.",
   "author": {"name": "Asuma Yamada"},
-  "homepage": "https://github.com/posaune0423/pstack-orca",
-  "repository": "https://github.com/posaune0423/pstack-orca",
+  "homepage": "https://github.com/yuki-tm/pstack-orca",
+  "repository": "https://github.com/yuki-tm/pstack-orca",
   "license": "MIT"
 }

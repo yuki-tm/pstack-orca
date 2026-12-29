@@ -29,15 +29,14 @@ Deno.test("orca updates find a newer GitHub release", async () => {
     "0.1.0",
     reply(200, {
       tag_name: "v0.2.0",
-      html_url:
-        "https://github.com/posaune0423/pstack-orca/releases/tag/v0.2.0",
+      html_url: "https://github.com/yuki-tm/pstack-orca/releases/tag/v0.2.0",
     }),
     () => 1000,
   );
   assert.deepEqual(update, {
     current: "0.1.0",
     latest: "0.2.0",
-    url: "https://github.com/posaune0423/pstack-orca/releases/tag/v0.2.0",
+    url: "https://github.com/yuki-tm/pstack-orca/releases/tag/v0.2.0",
     available: true,
     checkedAt: 1000,
   });
@@ -67,7 +66,7 @@ Deno.test("orca updates report nothing when the release is not newer or GitHub f
   );
   assert.equal(
     odd.url,
-    "https://github.com/posaune0423/pstack-orca/releases/tag/v0.2.0",
+    "https://github.com/yuki-tm/pstack-orca/releases/tag/v0.2.0",
     "the link is built from the tag, never taken from the answer",
   );
 });

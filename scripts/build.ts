@@ -317,8 +317,8 @@ function orcaManifest(version: string) {
     description:
       "Install pstack skills for Claude Code, Codex, Gemini CLI, and Antigravity, plus Claude Code subagents. Add bots to Orca.",
     author: { name: "posaune0423", url: "https://github.com/posaune0423" },
-    repository: github(OFFICIAL),
-    homepage: github(OFFICIAL),
+    repository: github(FORK),
+    homepage: github(FORK),
     license: "MIT",
     icon: "docs/assets/plugin-icon.png",
     cover: {

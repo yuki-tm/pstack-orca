@@ -435,6 +435,22 @@
       "find": "two Opus 5.5 xhigh runs",
       "replace": "two default Opus xhigh runs",
       "note": "Count the runs on whichever Opus the `opus` alias resolves to."
+    },
+    {
+      "path": "skills/poteto-mode/SKILL.md",
+      "find": "restate the user's goal and the smallest change that meets it, then proceed.",
+      "replace": "restate the user's goal, then proceed. When the task changes code, add the smallest change that meets the goal. When it asks for an answer or a decision, add what the answer must settle, and hold back any preference for a small or familiar one until the evidence is in.",
+      "note": "Upstream asks for the smallest change before the evidence is read, also when the task is a decision."
+    },
+    {
+      "path": "skills/poteto-mode/SKILL.md",
+      "find": "Bias to deletion and the smallest change that solves the problem.",
+      "replace": "Bias to deletion and the smallest change that solves the problem. It sizes a change already chosen. It is no reason to pick one direction over another."
+    },
+    {
+      "path": "skills/poteto-mode/playbooks/investigation.md",
+      "find": "if the request is a decision between alternatives.",
+      "replace": "if the request is a decision between alternatives. For a decision, say what you would choose starting fresh, then give the switching cost separately. Existing code, past decisions and \"it's smaller\" are not reasons by themselves."
     }
   ],
   "dropBlocks": [
